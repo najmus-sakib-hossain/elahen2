@@ -1,0 +1,11 @@
+{
+    "scripts/csv_clean_whitespace.py": "scripts/01_clean_whitespace.py",
+    "scripts/csv_deduplicate.py": "scripts/02_deduplicate.py",
+    "scripts/csv_replace_values.py": "scripts/03_replace_values.py",
+    "scripts/csv_filter_rows.py": "scripts/04_filter_rows.py",
+    "scripts/csv_select_columns.py": "scripts/05_select_columns.py",
+    "scripts/csv_merge.py": "scripts/06_merge.py",
+    "scripts/csv_aggregate.py": "scripts/07_aggregate.py",
+    "scripts/csv_to_json.py": "scripts/08_csv_to_json.py",
+    "scripts/json_flatten.py": "scripts/09_json_flatten.py"
+}

@@ -1,0 +1,70 @@
+{
+    "env": {
+        "DATA": "examples/data"
+    },
+    "run_dir": "runs/${DATE}",
+    "steps": [
+        {
+            "name": "clean",
+            "script": "scripts/01_clean_whitespace.py",
+            "args": [
+                "-i",
+                "${DATA}/users.csv",
+                "-o",
+                "${RUN}/users_clean.csv",
+                "--strip",
+                "--collapse-multi"
+            ]
+        },
+        {
+            "name": "dedup",
+            "script": "scripts/02_deduplicate.py",
+            "args": [
+                "-i",
+                "${RUN}/users_clean.csv",
+                "-o",
+                "${RUN}/users_dedup.csv",
+                "-k",
+                "id,email"
+            ]
+        },
+        {
+            "name": "filter",
+            "script": "scripts/04_filter_rows.py",
+            "args": [
+                "-i",
+                "${RUN}/users_dedup.csv",
+                "-o",
+                "${RUN}/users_filtered.csv",
+                "-w",
+                "int(age) >= 18 and country == 'US'"
+            ]
+        },
+        {
+            "name": "select",
+            "script": "scripts/05_select_columns.py",
+            "args": [
+                "-i",
+                "${RUN}/users_filtered.csv",
+                "-o",
+                "${RUN}/users_selected.csv",
+                "-c",
+                "id,name,email,country,amount"
+            ]
+        },
+        {
+            "name": "aggregate",
+            "script": "scripts/07_aggregate.py",
+            "args": [
+                "-i",
+                "${RUN}/users_filtered.csv",
+                "-o",
+                "${RUN}/agg_by_country.csv",
+                "--group-by",
+                "country",
+                "--agg",
+                "count=*;sum=amount;avg=age"
+            ]
+        }
+    ]
+}
